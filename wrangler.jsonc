@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ftle2",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "cache": { "enabled": true },
+  "workers_dev": false,
+  "vars": {
+    "SITE_URL": "https://blog.tech1145.dpdns.org",
+    "SITE_TITLE": "作业展示",
+    "SITE_DESCRIPTION": "A blog running on ftle",
+    "SITE_AUTHOR": "华强的答案展示",
+    "SITE_NAV_LINKS": "blog.tech1145.dpdns.org",
+    "IMAGE_UPLOAD_URL": "https://image.langningchen.com",
+    "ACCESS_TEAM_DOMAIN": "https://your-team.cloudflareaccess.com",
+    "ACCESS_AUD": "replace-with-your-access-application-aud-tag",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ftle",
+      "database_id": "36bcde76-6ca8-4611-b347-bed060eaa37e",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+  },
+}

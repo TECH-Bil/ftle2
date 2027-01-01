@@ -1,0 +1,40 @@
+{
+  "name": "ftle2",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "predev": "npm run prepare:katex && npm run prepare:css && wrangler types",
+    "pretest": "npm run prepare:katex && npm run prepare:css && wrangler types",
+    "prepare:katex": "node scripts/prepare-katex-assets.mjs",
+    "prepare:css": "node scripts/build-css.mjs",
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run migrate:remote && wrangler deploy",
+    "migrate:local": "wrangler d1 migrations apply DB --local",
+    "migrate:remote": "wrangler d1 migrations apply DB --remote"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "hono": "^4.13.1",
+    "jose": "^5.9.0",
+    "katex": "^0.16.11",
+    "marked": "^14.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.20.2",
+    "@tailwindcss/cli": "^4.3.2",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-istanbul": "^4.1.10",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.10",
+    "wrangler": "^4.119.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.26",
+    "undici": "^7.29.0"
+  }
+}

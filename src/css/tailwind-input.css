@@ -1,0 +1,184 @@
+@import "tailwindcss" source(none);
+@plugin "@tailwindcss/typography";
+@source "../**/*.ts";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+}
+
+@layer components {
+  details.spoiler {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--radius-md);
+  }
+
+  details.spoiler > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-indigo-100);
+    color: var(--color-indigo-700);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--text-sm--line-height);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  details.spoiler[open] > summary {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  details.spoiler > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.spoiler > summary::marker {
+    content: "";
+  }
+
+  details.spoiler > summary::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentcolor;
+    border-bottom: 2px solid currentcolor;
+    transform: rotate(-135deg);
+    transform-origin: center;
+    margin-top: 0.25rem;
+    transition: transform 0.2s var(--default-transition-timing-function, ease);
+  }
+
+  details.spoiler:not([open]) > summary::after {
+    transform: rotate(45deg);
+    margin-top: -0.25rem;
+  }
+
+  details.spoiler > .spoiler-body {
+    padding: 1rem;
+    border-top: 1px solid var(--color-gray-300);
+    color: var(--color-gray-700);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    details.spoiler {
+      border-color: var(--color-gray-700);
+    }
+
+    details.spoiler > summary {
+      background-color: var(--color-indigo-950);
+      color: var(--color-indigo-300);
+    }
+
+    details.spoiler > .spoiler-body {
+      border-top-color: var(--color-gray-700);
+      color: var(--color-gray-300);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details.spoiler > summary::after {
+      transition: none;
+    }
+  }
+
+  /*
+   * Token colors from highlight.js's github-dark theme. Only the semantic
+   * color rules are needed — Typography's `prose pre` already gives code
+   * blocks a dark background and light base text color in both site light
+   * and dark mode (code blocks are always dark, by Typography's own
+   * convention), so there's no light variant and no base .hljs rule here.
+   */
+  .hljs-doctag,
+  .hljs-keyword,
+  .hljs-meta .hljs-keyword,
+  .hljs-template-tag,
+  .hljs-template-variable,
+  .hljs-type,
+  .hljs-variable.language_ {
+    color: #ff7b72;
+  }
+
+  .hljs-title,
+  .hljs-title.class_,
+  .hljs-title.class_.inherited__,
+  .hljs-title.function_ {
+    color: #d2a8ff;
+  }
+
+  .hljs-attr,
+  .hljs-attribute,
+  .hljs-literal,
+  .hljs-meta,
+  .hljs-number,
+  .hljs-operator,
+  .hljs-variable,
+  .hljs-selector-attr,
+  .hljs-selector-class,
+  .hljs-selector-id {
+    color: #79c0ff;
+  }
+
+  .hljs-regexp,
+  .hljs-string,
+  .hljs-meta .hljs-string {
+    color: #a5d6ff;
+  }
+
+  .hljs-built_in,
+  .hljs-symbol {
+    color: #ffa657;
+  }
+
+  .hljs-comment,
+  .hljs-code,
+  .hljs-formula {
+    color: #8b949e;
+  }
+
+  .hljs-name,
+  .hljs-quote,
+  .hljs-selector-tag,
+  .hljs-selector-pseudo {
+    color: #7ee787;
+  }
+
+  .hljs-section {
+    color: #1f6feb;
+    font-weight: bold;
+  }
+
+  .hljs-bullet {
+    color: #f2cc60;
+  }
+
+  .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .hljs-strong {
+    font-weight: bold;
+  }
+
+  .hljs-addition {
+    color: #aff5b4;
+    background-color: #033a16;
+  }
+
+  .hljs-deletion {
+    color: #ffdcd7;
+    background-color: #67060c;
+  }
+}

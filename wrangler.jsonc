@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "ftle2",
+  "name": "ftle",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-06",
   "compatibility_flags": ["nodejs_compat"],
@@ -15,7 +15,7 @@
     "SITE_NAV_LINKS": "blog.tech1145.dpdns.org",
     "IMAGE_UPLOAD_URL": "https://image.langningchen.com",
     "ACCESS_TEAM_DOMAIN": "https://your-team.cloudflareaccess.com",
-    "ACCESS_AUD": "replace-with-your-access-application-aud-tag",
+    "ACCESS_AUD": "36bcde76-6ca8-4611-b347-bed060eaa37e",
   },
   "d1_databases": [
     {
